@@ -1,0 +1,11 @@
+{
+  "dated": "2026-12-03",
+  "source": "Maintainer values for the sample run. Confirm each value against the Apple and Google pages before every submission.",
+  "minTargetSdk": 35,
+  "limits": {
+    "ios.title": 30,
+    "ios.subtitle": 30,
+    "android.title": 30,
+    "android.shortDescription": 80
+  }
+}

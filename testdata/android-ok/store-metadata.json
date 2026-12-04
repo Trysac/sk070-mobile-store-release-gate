@@ -1,0 +1,6 @@
+{
+  "title": "Shop",
+  "shortDescription": "Find products fast in the shop",
+  "privacyPolicyUrl": "https://example.com/privacy",
+  "dataDeclaration": { "collected": ["location"] }
+}
