@@ -58,7 +58,8 @@ swift_check() { # file
   done
 }
 
-out=$(
+# A function, not $( ), because bash 3.2 (macOS) misparses case patterns inside command substitution.
+scan() {
   for f in $files; do
     case $f in
       */Info.plist) [ "$platform" = android ] || run plist "$f" ;;
@@ -72,7 +73,8 @@ out=$(
     echo "$first_plist:1: SK070-R02 PrivacyInfo.xcprivacy is missing"
   fi
   [ "$has_meta" -eq 1 ] || echo "store-metadata.json:1: SK070-R08 store-metadata.json not found"
-)
+}
+out=$(scan)
 
 if [ -n "$out" ]; then
   printf '%s\n' "$out"
