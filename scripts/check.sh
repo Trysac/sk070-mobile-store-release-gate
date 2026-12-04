@@ -23,8 +23,13 @@ android_bad=$(sh "$gate" testdata/android-bad --platform both || true)
 expect_rules android-bad "$android_bad" R03 R04 R05 R06 R07 R08 && echo "ok"
 
 echo "== lite gate: compliant fixtures must be clean"
-sh "$gate" testdata/ios-ok --platform ios >/dev/null && echo "ok: ios-ok" || { echo "FAIL: ios-ok"; fail=1; }
-sh "$gate" testdata/android-ok --platform android >/dev/null && echo "ok: android-ok" || { echo "FAIL: android-ok"; fail=1; }
+for pair in "ios-ok:ios" "android-ok:android"; do
+  d=${pair%%:*}; p=${pair#*:}
+  if out=$(sh "$gate" "testdata/$d" --platform "$p" 2>&1); then echo "ok: $d"
+  else echo "FAIL: $d (exit $?)"; printf 'output was:
+%s
+' "$out"; fail=1; fi
+done
 
 echo "== lite gate: deterministic output"
 a=$(sh "$gate" testdata/android-bad --platform both || true)
