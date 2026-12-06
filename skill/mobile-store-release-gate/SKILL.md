@@ -1,6 +1,8 @@
 ---
 name: mobile-store-release-gate
 description: "Pre-submission gate for App Store and Google Play: privacy manifest, permission strings, manifest flags, listing metadata limits and policy checklist. Not legal advice. Use before submitting a build."
+metadata:
+  version: "1.0.0"
 ---
 
 # Mobile store release gate
@@ -13,6 +15,14 @@ Run before uploading a build to App Store Connect or Play Console. The gate read
 4. Check by hand the items the scanner cannot see: account deletion, purchases, content policy and data safety answers.
 5. Fix and run the gate again until it reports no findings.
 6. Report the result with the policy date from `policy-data.json`.
+
+## When NOT to use
+
+- Code review of the app itself: use android-compose-review, swiftui-ios-review or flutter-app-review.
+- Guaranteed store approval: the gate checks known items; reviewers apply policies that change.
+- Uploading or submitting the build: the gate reads files and never contacts the stores.
+- Web releases: use deploy-plan-rollback.
+- A full launch across code, accessibility and store: the mobile-launch-pack router sequences them.
 
 ## Rules
 
