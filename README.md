@@ -6,11 +6,23 @@ Zero dependencies. Swift 5.9 or newer, Foundation only. No network access.
 
 ## Install
 
-    git clone <this repository> store-gate
+    git clone https://github.com/Trysac/sk070-mobile-store-release-gate.git store-gate
     cd store-gate
     swift build -c release
 
 The binary is `.build/release/store-gate`. The shell gate needs no install.
+
+## Use it in an agent
+
+The skill is the folder `skill/mobile-store-release-gate/`. Copy it to where your agent looks for skills; for Claude Code:
+
+```sh
+git clone --depth 1 https://github.com/Trysac/sk070-mobile-store-release-gate.git
+mkdir -p ~/.claude/skills
+cp -r sk070-mobile-store-release-gate/skill/mobile-store-release-gate ~/.claude/skills/
+```
+
+Start a new session and ask for the task ("Is this build ready for the App Store?") or call it by name: `/mobile-store-release-gate`.
 
 ## Usage
 
